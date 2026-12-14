@@ -66,6 +66,10 @@
   .onder { display: flex; justify-content: space-between; align-items: center; margin: 0 4px 14px; }
   #laden { opacity: 0; transition: opacity .2s; } #laden.aan { opacity: 1; }
   a { color: var(--knop); word-break: break-all; }
+  .kop { display: flex; align-items: center; gap: 10px; }
+  .kop .klaver { width: 38px; height: 38px; color: #3a9d4a; flex: none; }
+  .staat .klaver { width: 30px; height: 30px; vertical-align: -5px; margin-right: 8px; color: currentColor; }
+  .voet { text-align: center; font-size: 13px; color: var(--stil); margin: 18px 0 4px; line-height: 1.6; }
 </style>
 </head>
 <body>
@@ -73,12 +77,12 @@
 
   <!-- Eerste keer: statuspagina-link plakken -->
   <section id="instellen" class="verborgen">
-    <h1>Ik ben oké</h1>
+    <h1 class="kop"><svg class="klaver" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 45 C52 63 59 75 69 83" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M65.0 30.0 L65.1 30.0 L65.4 29.7 L66.0 29.4 L66.8 29.1 L67.8 28.9 L69.1 28.9 L70.4 29.0 L71.8 29.4 L73.2 30.1 L74.5 31.0 L75.7 32.2 L76.6 33.6 L77.3 35.2 L77.7 36.8 L77.8 38.4 L77.5 39.9 L77.0 41.2 L76.1 42.4 L74.9 43.3 L73.5 43.9 L71.8 44.3 L70.0 44.5 L68.1 44.4 L66.0 44.2 L64.0 43.9 L62.0 43.6 L60.0 43.3 L58.2 43.0 L56.5 42.9 L55.1 42.9 L53.8 42.9 L52.8 43.1 L52.1 43.3 L51.6 43.5 L51.4 43.7 L51.3 43.7 L51.3 43.6 L51.5 43.4 L51.7 42.9 L51.9 42.2 L52.1 41.2 L52.1 39.9 L52.1 38.5 L52.0 36.8 L51.7 35.0 L51.4 33.0 L51.1 31.0 L50.8 29.0 L50.6 26.9 L50.5 25.0 L50.7 23.2 L51.1 21.5 L51.7 20.1 L52.6 18.9 L53.8 18.0 L55.1 17.5 L56.6 17.2 L58.2 17.3 L59.8 17.7 L61.4 18.4 L62.8 19.3 L64.0 20.5 L64.9 21.8 L65.6 23.2 L66.0 24.6 L66.1 25.9 L66.1 27.2 L65.9 28.2 L65.6 29.0 L65.3 29.6 L65.0 29.9ZM65.0 60.0 L65.0 60.1 L65.3 60.4 L65.6 61.0 L65.9 61.8 L66.1 62.8 L66.1 64.1 L66.0 65.4 L65.6 66.8 L64.9 68.2 L64.0 69.5 L62.8 70.7 L61.4 71.6 L59.8 72.3 L58.2 72.7 L56.6 72.8 L55.1 72.5 L53.8 72.0 L52.6 71.1 L51.7 69.9 L51.1 68.5 L50.7 66.8 L50.5 65.0 L50.6 63.1 L50.8 61.0 L51.1 59.0 L51.4 57.0 L51.7 55.0 L52.0 53.2 L52.1 51.5 L52.1 50.1 L52.1 48.8 L51.9 47.8 L51.7 47.1 L51.5 46.6 L51.3 46.4 L51.3 46.3 L51.4 46.3 L51.6 46.5 L52.1 46.7 L52.8 46.9 L53.8 47.1 L55.1 47.1 L56.5 47.1 L58.2 47.0 L60.0 46.7 L62.0 46.4 L64.0 46.1 L66.0 45.8 L68.1 45.6 L70.0 45.5 L71.8 45.7 L73.5 46.1 L74.9 46.7 L76.1 47.6 L77.0 48.8 L77.5 50.1 L77.8 51.6 L77.7 53.2 L77.3 54.8 L76.6 56.4 L75.7 57.8 L74.5 59.0 L73.2 59.9 L71.8 60.6 L70.4 61.0 L69.1 61.1 L67.8 61.1 L66.8 60.9 L66.0 60.6 L65.4 60.3 L65.1 60.0ZM35.0 60.0 L34.9 60.0 L34.6 60.3 L34.0 60.6 L33.2 60.9 L32.2 61.1 L30.9 61.1 L29.6 61.0 L28.2 60.6 L26.8 59.9 L25.5 59.0 L24.3 57.8 L23.4 56.4 L22.7 54.8 L22.3 53.2 L22.2 51.6 L22.5 50.1 L23.0 48.8 L23.9 47.6 L25.1 46.7 L26.5 46.1 L28.2 45.7 L30.0 45.5 L31.9 45.6 L34.0 45.8 L36.0 46.1 L38.0 46.4 L40.0 46.7 L41.8 47.0 L43.5 47.1 L44.9 47.1 L46.2 47.1 L47.2 46.9 L47.9 46.7 L48.4 46.5 L48.6 46.3 L48.7 46.3 L48.7 46.4 L48.5 46.6 L48.3 47.1 L48.1 47.8 L47.9 48.8 L47.9 50.1 L47.9 51.5 L48.0 53.2 L48.3 55.0 L48.6 57.0 L48.9 59.0 L49.2 61.0 L49.4 63.1 L49.5 65.0 L49.3 66.8 L48.9 68.5 L48.3 69.9 L47.4 71.1 L46.2 72.0 L44.9 72.5 L43.4 72.8 L41.8 72.7 L40.2 72.3 L38.6 71.6 L37.2 70.7 L36.0 69.5 L35.1 68.2 L34.4 66.8 L34.0 65.4 L33.9 64.1 L33.9 62.8 L34.1 61.8 L34.4 61.0 L34.7 60.4 L35.0 60.1ZM35.0 30.0 L35.0 29.9 L34.7 29.6 L34.4 29.0 L34.1 28.2 L33.9 27.2 L33.9 25.9 L34.0 24.6 L34.4 23.2 L35.1 21.8 L36.0 20.5 L37.2 19.3 L38.6 18.4 L40.2 17.7 L41.8 17.3 L43.4 17.2 L44.9 17.5 L46.2 18.0 L47.4 18.9 L48.3 20.1 L48.9 21.5 L49.3 23.2 L49.5 25.0 L49.4 26.9 L49.2 29.0 L48.9 31.0 L48.6 33.0 L48.3 35.0 L48.0 36.8 L47.9 38.5 L47.9 39.9 L47.9 41.2 L48.1 42.2 L48.3 42.9 L48.5 43.4 L48.7 43.6 L48.7 43.7 L48.6 43.7 L48.4 43.5 L47.9 43.3 L47.2 43.1 L46.2 42.9 L44.9 42.9 L43.5 42.9 L41.8 43.0 L40.0 43.3 L38.0 43.6 L36.0 43.9 L34.0 44.2 L31.9 44.4 L30.0 44.5 L28.2 44.3 L26.5 43.9 L25.1 43.3 L23.9 42.4 L23.0 41.2 L22.5 39.9 L22.2 38.4 L22.3 36.8 L22.7 35.2 L23.4 33.6 L24.3 32.2 L25.5 31.0 L26.8 30.1 L28.2 29.4 L29.6 29.0 L30.9 28.9 L32.2 28.9 L33.2 29.1 L34.0 29.4 L34.6 29.7 L34.9 30.0Z" fill="currentColor"/></svg><span>Ik ben oké</span></h1>
     <div class="kaart">
       <h2>Koppelen</h2>
       <p class="stil">Plak hieronder de link van je statuspagina (uit toonLinks, begint met https://script.google.com/… en bevat <b>?beheer=</b>). Die wordt alleen op dit apparaat bewaard.</p>
       <label for="koppellink">Statuspagina-link</label>
-      <input id="koppellink" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec?beheer=…">
+      <input id="koppellink" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec?beheer=…">
       <div style="margin-top:12px"><button onclick="koppel()">Koppelen</button></div>
       <div id="koppelmelding" class="melding"></div>
     </div>
@@ -86,7 +90,7 @@
 
   <!-- De app -->
   <section id="app" class="verborgen">
-    <h1 id="titel">Ik ben oké</h1>
+    <h1 class="kop"><svg class="klaver" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 45 C52 63 59 75 69 83" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M65.0 30.0 L65.1 30.0 L65.4 29.7 L66.0 29.4 L66.8 29.1 L67.8 28.9 L69.1 28.9 L70.4 29.0 L71.8 29.4 L73.2 30.1 L74.5 31.0 L75.7 32.2 L76.6 33.6 L77.3 35.2 L77.7 36.8 L77.8 38.4 L77.5 39.9 L77.0 41.2 L76.1 42.4 L74.9 43.3 L73.5 43.9 L71.8 44.3 L70.0 44.5 L68.1 44.4 L66.0 44.2 L64.0 43.9 L62.0 43.6 L60.0 43.3 L58.2 43.0 L56.5 42.9 L55.1 42.9 L53.8 42.9 L52.8 43.1 L52.1 43.3 L51.6 43.5 L51.4 43.7 L51.3 43.7 L51.3 43.6 L51.5 43.4 L51.7 42.9 L51.9 42.2 L52.1 41.2 L52.1 39.9 L52.1 38.5 L52.0 36.8 L51.7 35.0 L51.4 33.0 L51.1 31.0 L50.8 29.0 L50.6 26.9 L50.5 25.0 L50.7 23.2 L51.1 21.5 L51.7 20.1 L52.6 18.9 L53.8 18.0 L55.1 17.5 L56.6 17.2 L58.2 17.3 L59.8 17.7 L61.4 18.4 L62.8 19.3 L64.0 20.5 L64.9 21.8 L65.6 23.2 L66.0 24.6 L66.1 25.9 L66.1 27.2 L65.9 28.2 L65.6 29.0 L65.3 29.6 L65.0 29.9ZM65.0 60.0 L65.0 60.1 L65.3 60.4 L65.6 61.0 L65.9 61.8 L66.1 62.8 L66.1 64.1 L66.0 65.4 L65.6 66.8 L64.9 68.2 L64.0 69.5 L62.8 70.7 L61.4 71.6 L59.8 72.3 L58.2 72.7 L56.6 72.8 L55.1 72.5 L53.8 72.0 L52.6 71.1 L51.7 69.9 L51.1 68.5 L50.7 66.8 L50.5 65.0 L50.6 63.1 L50.8 61.0 L51.1 59.0 L51.4 57.0 L51.7 55.0 L52.0 53.2 L52.1 51.5 L52.1 50.1 L52.1 48.8 L51.9 47.8 L51.7 47.1 L51.5 46.6 L51.3 46.4 L51.3 46.3 L51.4 46.3 L51.6 46.5 L52.1 46.7 L52.8 46.9 L53.8 47.1 L55.1 47.1 L56.5 47.1 L58.2 47.0 L60.0 46.7 L62.0 46.4 L64.0 46.1 L66.0 45.8 L68.1 45.6 L70.0 45.5 L71.8 45.7 L73.5 46.1 L74.9 46.7 L76.1 47.6 L77.0 48.8 L77.5 50.1 L77.8 51.6 L77.7 53.2 L77.3 54.8 L76.6 56.4 L75.7 57.8 L74.5 59.0 L73.2 59.9 L71.8 60.6 L70.4 61.0 L69.1 61.1 L67.8 61.1 L66.8 60.9 L66.0 60.6 L65.4 60.3 L65.1 60.0ZM35.0 60.0 L34.9 60.0 L34.6 60.3 L34.0 60.6 L33.2 60.9 L32.2 61.1 L30.9 61.1 L29.6 61.0 L28.2 60.6 L26.8 59.9 L25.5 59.0 L24.3 57.8 L23.4 56.4 L22.7 54.8 L22.3 53.2 L22.2 51.6 L22.5 50.1 L23.0 48.8 L23.9 47.6 L25.1 46.7 L26.5 46.1 L28.2 45.7 L30.0 45.5 L31.9 45.6 L34.0 45.8 L36.0 46.1 L38.0 46.4 L40.0 46.7 L41.8 47.0 L43.5 47.1 L44.9 47.1 L46.2 47.1 L47.2 46.9 L47.9 46.7 L48.4 46.5 L48.6 46.3 L48.7 46.3 L48.7 46.4 L48.5 46.6 L48.3 47.1 L48.1 47.8 L47.9 48.8 L47.9 50.1 L47.9 51.5 L48.0 53.2 L48.3 55.0 L48.6 57.0 L48.9 59.0 L49.2 61.0 L49.4 63.1 L49.5 65.0 L49.3 66.8 L48.9 68.5 L48.3 69.9 L47.4 71.1 L46.2 72.0 L44.9 72.5 L43.4 72.8 L41.8 72.7 L40.2 72.3 L38.6 71.6 L37.2 70.7 L36.0 69.5 L35.1 68.2 L34.4 66.8 L34.0 65.4 L33.9 64.1 L33.9 62.8 L34.1 61.8 L34.4 61.0 L34.7 60.4 L35.0 60.1ZM35.0 30.0 L35.0 29.9 L34.7 29.6 L34.4 29.0 L34.1 28.2 L33.9 27.2 L33.9 25.9 L34.0 24.6 L34.4 23.2 L35.1 21.8 L36.0 20.5 L37.2 19.3 L38.6 18.4 L40.2 17.7 L41.8 17.3 L43.4 17.2 L44.9 17.5 L46.2 18.0 L47.4 18.9 L48.3 20.1 L48.9 21.5 L49.3 23.2 L49.5 25.0 L49.4 26.9 L49.2 29.0 L48.9 31.0 L48.6 33.0 L48.3 35.0 L48.0 36.8 L47.9 38.5 L47.9 39.9 L47.9 41.2 L48.1 42.2 L48.3 42.9 L48.5 43.4 L48.7 43.6 L48.7 43.7 L48.6 43.7 L48.4 43.5 L47.9 43.3 L47.2 43.1 L46.2 42.9 L44.9 42.9 L43.5 42.9 L41.8 43.0 L40.0 43.3 L38.0 43.6 L36.0 43.9 L34.0 44.2 L31.9 44.4 L30.0 44.5 L28.2 44.3 L26.5 43.9 L25.1 43.3 L23.9 42.4 L23.0 41.2 L22.5 39.9 L22.2 38.4 L22.3 36.8 L22.7 35.2 L23.4 33.6 L24.3 32.2 L25.5 31.0 L26.8 30.1 L28.2 29.4 L29.6 29.0 L30.9 28.9 L32.2 28.9 L33.2 29.1 L34.0 29.4 L34.6 29.7 L34.9 30.0Z" fill="currentColor"/></svg><span id="titel">Ik ben oké</span></h1>
     <div class="onder"><span class="stil" id="bijgewerkt"></span><span class="stil" id="laden">Bezig…</span></div>
 
     <div id="staat" class="staat neutraal">…</div>
@@ -156,6 +160,7 @@
       </div>
       <div id="beveiligmelding" class="melding"></div>
     </details>
+    <p class="voet" id="versie">App versie …</p>
   </section>
 </main>
 
@@ -164,6 +169,23 @@
   const VELDEN = ['NAAM','OPLADEN_VAN','OPLADEN_TOT','WAKKER_VAN','WAKKER_TOT','AVOND_VAN','AVOND_TOT','CONTROLE','ESCALATIE',
     'OCHTENDBERICHT','DAGCONTROLE','STIL_UREN','MAIL_EERSTE','MAIL_ESCALATIE','PUSHOVER_USER','PUSHOVER_TOKEN','LOG_MIN_MINUTEN'];
   const $ = id => document.getElementById(id);
+  const KLAVER = '<svg class="klaver" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 45 C52 63 59 75 69 83" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M65.0 30.0 L65.1 30.0 L65.4 29.7 L66.0 29.4 L66.8 29.1 L67.8 28.9 L69.1 28.9 L70.4 29.0 L71.8 29.4 L73.2 30.1 L74.5 31.0 L75.7 32.2 L76.6 33.6 L77.3 35.2 L77.7 36.8 L77.8 38.4 L77.5 39.9 L77.0 41.2 L76.1 42.4 L74.9 43.3 L73.5 43.9 L71.8 44.3 L70.0 44.5 L68.1 44.4 L66.0 44.2 L64.0 43.9 L62.0 43.6 L60.0 43.3 L58.2 43.0 L56.5 42.9 L55.1 42.9 L53.8 42.9 L52.8 43.1 L52.1 43.3 L51.6 43.5 L51.4 43.7 L51.3 43.7 L51.3 43.6 L51.5 43.4 L51.7 42.9 L51.9 42.2 L52.1 41.2 L52.1 39.9 L52.1 38.5 L52.0 36.8 L51.7 35.0 L51.4 33.0 L51.1 31.0 L50.8 29.0 L50.6 26.9 L50.5 25.0 L50.7 23.2 L51.1 21.5 L51.7 20.1 L52.6 18.9 L53.8 18.0 L55.1 17.5 L56.6 17.2 L58.2 17.3 L59.8 17.7 L61.4 18.4 L62.8 19.3 L64.0 20.5 L64.9 21.8 L65.6 23.2 L66.0 24.6 L66.1 25.9 L66.1 27.2 L65.9 28.2 L65.6 29.0 L65.3 29.6 L65.0 29.9ZM65.0 60.0 L65.0 60.1 L65.3 60.4 L65.6 61.0 L65.9 61.8 L66.1 62.8 L66.1 64.1 L66.0 65.4 L65.6 66.8 L64.9 68.2 L64.0 69.5 L62.8 70.7 L61.4 71.6 L59.8 72.3 L58.2 72.7 L56.6 72.8 L55.1 72.5 L53.8 72.0 L52.6 71.1 L51.7 69.9 L51.1 68.5 L50.7 66.8 L50.5 65.0 L50.6 63.1 L50.8 61.0 L51.1 59.0 L51.4 57.0 L51.7 55.0 L52.0 53.2 L52.1 51.5 L52.1 50.1 L52.1 48.8 L51.9 47.8 L51.7 47.1 L51.5 46.6 L51.3 46.4 L51.3 46.3 L51.4 46.3 L51.6 46.5 L52.1 46.7 L52.8 46.9 L53.8 47.1 L55.1 47.1 L56.5 47.1 L58.2 47.0 L60.0 46.7 L62.0 46.4 L64.0 46.1 L66.0 45.8 L68.1 45.6 L70.0 45.5 L71.8 45.7 L73.5 46.1 L74.9 46.7 L76.1 47.6 L77.0 48.8 L77.5 50.1 L77.8 51.6 L77.7 53.2 L77.3 54.8 L76.6 56.4 L75.7 57.8 L74.5 59.0 L73.2 59.9 L71.8 60.6 L70.4 61.0 L69.1 61.1 L67.8 61.1 L66.8 60.9 L66.0 60.6 L65.4 60.3 L65.1 60.0ZM35.0 60.0 L34.9 60.0 L34.6 60.3 L34.0 60.6 L33.2 60.9 L32.2 61.1 L30.9 61.1 L29.6 61.0 L28.2 60.6 L26.8 59.9 L25.5 59.0 L24.3 57.8 L23.4 56.4 L22.7 54.8 L22.3 53.2 L22.2 51.6 L22.5 50.1 L23.0 48.8 L23.9 47.6 L25.1 46.7 L26.5 46.1 L28.2 45.7 L30.0 45.5 L31.9 45.6 L34.0 45.8 L36.0 46.1 L38.0 46.4 L40.0 46.7 L41.8 47.0 L43.5 47.1 L44.9 47.1 L46.2 47.1 L47.2 46.9 L47.9 46.7 L48.4 46.5 L48.6 46.3 L48.7 46.3 L48.7 46.4 L48.5 46.6 L48.3 47.1 L48.1 47.8 L47.9 48.8 L47.9 50.1 L47.9 51.5 L48.0 53.2 L48.3 55.0 L48.6 57.0 L48.9 59.0 L49.2 61.0 L49.4 63.1 L49.5 65.0 L49.3 66.8 L48.9 68.5 L48.3 69.9 L47.4 71.1 L46.2 72.0 L44.9 72.5 L43.4 72.8 L41.8 72.7 L40.2 72.3 L38.6 71.6 L37.2 70.7 L36.0 69.5 L35.1 68.2 L34.4 66.8 L34.0 65.4 L33.9 64.1 L33.9 62.8 L34.1 61.8 L34.4 61.0 L34.7 60.4 L35.0 60.1ZM35.0 30.0 L35.0 29.9 L34.7 29.6 L34.4 29.0 L34.1 28.2 L33.9 27.2 L33.9 25.9 L34.0 24.6 L34.4 23.2 L35.1 21.8 L36.0 20.5 L37.2 19.3 L38.6 18.4 L40.2 17.7 L41.8 17.3 L43.4 17.2 L44.9 17.5 L46.2 18.0 L47.4 18.9 L48.3 20.1 L48.9 21.5 L49.3 23.2 L49.5 25.0 L49.4 26.9 L49.2 29.0 L48.9 31.0 L48.6 33.0 L48.3 35.0 L48.0 36.8 L47.9 38.5 L47.9 39.9 L47.9 41.2 L48.1 42.2 L48.3 42.9 L48.5 43.4 L48.7 43.6 L48.7 43.7 L48.6 43.7 L48.4 43.5 L47.9 43.3 L47.2 43.1 L46.2 42.9 L44.9 42.9 L43.5 42.9 L41.8 43.0 L40.0 43.3 L38.0 43.6 L36.0 43.9 L34.0 44.2 L31.9 44.4 L30.0 44.5 L28.2 44.3 L26.5 43.9 L25.1 43.3 L23.9 42.4 L23.0 41.2 L22.5 39.9 L22.2 38.4 L22.3 36.8 L22.7 35.2 L23.4 33.6 L24.3 32.2 L25.5 31.0 L26.8 30.1 L28.2 29.4 L29.6 29.0 L30.9 28.9 L32.2 28.9 L33.2 29.1 L34.0 29.4 L34.6 29.7 L34.9 30.0Z" fill="currentColor"/></svg>';
+
+  /* Versie: APP_VERSIE verhoog je zelf bij grote wijzigingen; het buildnummer
+     verhoogt GitHub automatisch bij elke upload (zie .github/workflows/pages.yml). */
+  const APP_VERSIE = '1';
+  let appBuild = null, scriptVersie = null;
+  async function laadBuild() {
+    try {
+      const r = await fetch('version.json', { cache: 'no-store' });
+      if (r.ok) appBuild = await r.json();
+    } catch (e) { /* geen version.json: dan alleen het hoofdnummer */ }
+    toonVersie();
+  }
+  function toonVersie() {
+    const app = appBuild ? `App versie ${APP_VERSIE}.${appBuild.build} (${appBuild.datum})` : `App versie ${APP_VERSIE}`;
+    $('versie').textContent = app + (scriptVersie ? ` · Script versie ${scriptVersie}` : '');
+  }
   let koppeling = null;
   let bezigMetBewerken = false;   // niet verversen terwijl je instellingen aanpast
 
@@ -174,14 +196,27 @@
     try { k ? localStorage.setItem(OPSLAG, JSON.stringify(k)) : localStorage.removeItem(OPSLAG); } catch (e) { /* privémodus */ }
   }
 
-  /** Haalt het script-adres en de beheercode uit een statuspagina-link. */
-  function ontleed(link) {
-    try {
-      const u = new URL(String(link).trim());
-      const beheer = u.searchParams.get('beheer');
-      if (!/script\.google(usercontent)?\.com$/.test(u.hostname) || !beheer || !/\/exec$/.test(u.pathname)) return null;
-      return { url: u.origin + u.pathname, beheer };
-    } catch (e) { return null; }
+  /**
+   * Haalt het script-adres en de beheercode uit geplakte tekst. Tolerant: tekst eromheen,
+   * spaties, regeleinden of een ontbrekend https:// mogen. Geeft {url, beheer} of {fout}.
+   */
+  function ontleed(tekst) {
+    const schoon = String(tekst || '').replace(/\s+/g, ' ').trim();
+    const m = schoon.match(/(https?:\/\/)?script\.google(?:usercontent)?\.com\/[^\s"'<>]+/i);
+    if (!m) return { fout: 'Er staat geen link naar script.google.com in wat je plakte.' };
+    let s = m[0];
+    if (!/^https?:/i.test(s)) s = 'https://' + s;
+    let u;
+    try { u = new URL(s); } catch (e) { return { fout: 'De link is onvolledig. Kopieer hem opnieuw in zijn geheel.' }; }
+    const pad = u.pathname.replace(/\/+$/, '');
+    if (/\/dev$/.test(pad)) return { fout: 'Dit is een testlink (eindigt op /dev). Gebruik de link uit toonLinks die op /exec eindigt.' };
+    if (!/\/exec$/.test(pad)) return { fout: 'De link moet eindigen op /exec?beheer=…' };
+    const beheer = u.searchParams.get('beheer');
+    if (!beheer) {
+      if (u.searchParams.get('key')) return { fout: 'Dit is een signaallink (met key=). Gebruik de statuspagina-link, met beheer=.' };
+      return { fout: 'In de link staat geen beheer=… Gebruik de statuspagina-link uit toonLinks.' };
+    }
+    return { url: 'https://' + u.hostname + pad, beheer: beheer.trim() };
   }
 
   /** Eén verzoek aan het script. Als tekst verstuurd, zodat de browser geen extra controle (preflight) doet. */
@@ -201,7 +236,7 @@
 
   async function koppel() {
     const k = ontleed($('koppellink').value);
-    if (!k) { melding('koppelmelding', 'Dit lijkt geen statuspagina-link. Hij eindigt op /exec?beheer=…', 'fout'); return; }
+    if (k.fout) { melding('koppelmelding', k.fout, 'fout'); return; }
     koppeling = k;
     melding('koppelmelding', 'Bezig met verbinden…');
     try {
@@ -243,6 +278,9 @@
     else if (s.alarm === 1) { tekst = 'Nog niet opgestaan'; soort = 'fout'; }
     else { tekst = 'Nog niet opgestaan'; soort = 'neutraal'; }
     st.className = 'staat ' + soort; st.textContent = tekst;
+    if (soort === 'goed') st.insertAdjacentHTML('afterbegin', KLAVER);
+    scriptVersie = s.versie || 'onbekend (ouder dan 4.2)';
+    toonVersie();
     const sub = document.createElement('small');
     sub.textContent = s.alarm >= 2 ? 'Dringende melding verstuurd.' : s.alarm === 1 ? 'Melding verstuurd.' : s.regel;
     st.appendChild(sub);
@@ -293,7 +331,7 @@
     try {
       const r = await api('nieuweLink');
       const k = ontleed(r.url);
-      if (k) { koppeling = k; schrijfKoppeling(k); }
+      if (!k.fout) { koppeling = k; schrijfKoppeling(k); }
       const m = $('beveiligmelding'); m.className = 'melding goed'; m.textContent = 'Nieuwe link gemaakt. Bewaar hem veilig: ';
       const a = document.createElement('a'); a.href = r.url; a.textContent = r.url; a.target = '_blank'; m.appendChild(a);
     } catch (e) { melding('beveiligmelding', e.message, 'fout'); }
@@ -305,6 +343,7 @@
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') laad(); });
   setInterval(() => { if (document.visibilityState === 'visible') laad(); }, 60000);
 
+  laadBuild();
   koppeling = leesKoppeling();
   if (koppeling) { toonApp(); laad(); } else { $('instellen').classList.remove('verborgen'); }
 </script>
