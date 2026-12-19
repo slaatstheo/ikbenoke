@@ -69,6 +69,28 @@
   .kop { display: flex; align-items: center; gap: 10px; }
   .kop .klaver { width: 38px; height: 38px; color: #3a9d4a; flex: none; }
   .staat .klaver { width: 30px; height: 30px; vertical-align: -5px; margin-right: 8px; color: currentColor; }
+  /* Infographic */
+  :root { --zone: #e3f4e7; --avond: #e6ebf7; --gebeld: #0a66d8; --melding: #b86e00; --dringend: #c62828; --sein: #aeaeb2; --bed: #3f51b5; --band: #eceef2; }
+  @media (prefers-color-scheme: dark) {
+    :root { --zone: #14321d; --avond: #1d2440; --gebeld: #0a84ff; --melding: #f0a03c; --dringend: #ff6b6b; --sein: #636366; --bed: #8c9eff; --band: #2a2a2e; }
+  }
+  .grafiek svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+  .grafiek text { font-family: inherit; }
+  .leg { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--stil); margin-top: 8px; }
+  .leg i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+  .leg i.vlak { border-radius: 3px; } .leg i.streep { border-radius: 1px; height: 3px; vertical-align: 2px; }
+  .kopregel { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .segment { display: inline-flex; background: var(--bg); border-radius: 9px; padding: 2px; flex: none; }
+  .segment button { background: transparent; color: var(--tekst); font-size: 13px; padding: 5px 10px; border-radius: 7px; }
+  .segment button.aan { background: var(--kaart); box-shadow: 0 1px 3px #0002; font-weight: 600; }
+  .samen { background: var(--bg); border-radius: 12px; padding: 10px 12px; font-size: 14px; margin-top: 12px; line-height: 1.4; }
+  .samen p { margin: 0; } .samen p + p { margin-top: 4px; }
+  .subkop { font-size: 14px; font-weight: 600; margin: 14px 0 4px; }
+  .subkop span { font-weight: 400; color: var(--stil); }
+  .kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .kpi div { background: var(--bg); border-radius: 12px; padding: 10px 6px; text-align: center; }
+  .kpi b { display: block; font-size: 20px; } .kpi span { font-size: 12px; color: var(--stil); }
+  .dagdetail { font-size: 13px; min-height: 18px; margin-top: 6px; color: var(--tekst); }
   .voet { text-align: center; font-size: 13px; color: var(--stil); margin: 18px 0 4px; line-height: 1.6; }
 </style>
 </head>
@@ -96,10 +118,42 @@
     <div id="staat" class="staat neutraal">…</div>
 
     <div class="kaart">
+      <h2>Vandaag</h2>
+      <div class="grafiek" id="tijdlijn"></div>
+      <div class="leg" id="tijdlijnleg"></div>
+    </div>
+
+    <div class="kaart">
       <div class="rij"><span>Opgestaan</span><span id="op">–</span></div>
       <div class="rij"><span>Naar bed</span><span id="bed">–</span></div>
       <div class="rij"><span>Laatste signaal</span><span><span id="laatste">–</span><br><span class="stil" id="sinds"></span></span></div>
       <div class="rij"><span>Laatste controle</span><span id="controle">–</span></div>
+    </div>
+
+    <div class="kaart" id="gebeldkaart">
+      <h2>Gebeld en alles oké?</h2>
+      <p class="stil" id="gebeldstatus">Leg vast dat je contact hebt gehad. Vandaag wordt dan oké en er gaan geen (verdere) meldingen uit.</p>
+      <label for="notitie">Notitie (optioneel)</label>
+      <input id="notitie" maxlength="140" placeholder="Bv. telefoon lag nog boven">
+      <div style="margin-top:12px"><button onclick="gebeld()">Ik heb gebeld, het is oké</button></div>
+      <div id="gebeldmelding" class="melding"></div>
+    </div>
+
+    <div class="kaart" id="ritmekaart">
+      <div class="kopregel"><h2>Ritme</h2>
+        <div class="segment" id="ritmekeuze">
+          <button data-weken="2">2 wk</button><button data-weken="4">4 wk</button><button data-weken="8">8 wk</button>
+        </div>
+      </div>
+      <div class="stil">Elke stip is een dag. De lijn is het gemiddelde van een week. Tik op de grafiek voor een dag.</div>
+      <div class="samen" id="ritmesamen"></div>
+      <div class="subkop">Opgestaan</div>
+      <div class="grafiek" id="grafiekop"></div>
+      <div class="subkop" id="bedkop">Naar bed</div>
+      <div class="grafiek" id="grafiekbed"></div>
+      <div class="dagdetail" id="dagdetail"></div>
+      <div class="leg" id="ritmeleg"></div>
+      <div class="kpi" id="ritmekpi"></div>
     </div>
 
     <div class="kaart">
@@ -122,6 +176,7 @@
     <details class="kaart" id="instellingenblok">
       <summary>Instellingen</summary>
       <label for="NAAM">Naam in berichten</label><input id="NAAM">
+      <label for="BEHEERDER">Jouw naam (bv. "Opgelost: Theo heeft gebeld")</label><input id="BEHEERDER" autocomplete="given-name">
       <h3>Wat telt als opgestaan</h3>
       <label>Opladen tussen</label><div class="twee"><input id="OPLADEN_VAN" type="time"><input id="OPLADEN_TOT" type="time"></div>
       <label>Knop tussen</label><div class="twee"><input id="WAKKER_VAN" type="time"><input id="WAKKER_TOT" type="time"></div>
@@ -166,7 +221,7 @@
 
 <script>
   const OPSLAG = 'ikbenoke-koppeling';
-  const VELDEN = ['NAAM','OPLADEN_VAN','OPLADEN_TOT','WAKKER_VAN','WAKKER_TOT','AVOND_VAN','AVOND_TOT','CONTROLE','ESCALATIE',
+  const VELDEN = ['NAAM','BEHEERDER','OPLADEN_VAN','OPLADEN_TOT','WAKKER_VAN','WAKKER_TOT','AVOND_VAN','AVOND_TOT','CONTROLE','ESCALATIE',
     'OCHTENDBERICHT','DAGCONTROLE','STIL_UREN','MAIL_EERSTE','MAIL_ESCALATIE','PUSHOVER_USER','PUSHOVER_TOKEN','LOG_MIN_MINUTEN'];
   const $ = id => document.getElementById(id);
   const KLAVER = '<svg class="klaver" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 45 C52 63 59 75 69 83" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M65.0 30.0 L65.1 30.0 L65.4 29.7 L66.0 29.4 L66.8 29.1 L67.8 28.9 L69.1 28.9 L70.4 29.0 L71.8 29.4 L73.2 30.1 L74.5 31.0 L75.7 32.2 L76.6 33.6 L77.3 35.2 L77.7 36.8 L77.8 38.4 L77.5 39.9 L77.0 41.2 L76.1 42.4 L74.9 43.3 L73.5 43.9 L71.8 44.3 L70.0 44.5 L68.1 44.4 L66.0 44.2 L64.0 43.9 L62.0 43.6 L60.0 43.3 L58.2 43.0 L56.5 42.9 L55.1 42.9 L53.8 42.9 L52.8 43.1 L52.1 43.3 L51.6 43.5 L51.4 43.7 L51.3 43.7 L51.3 43.6 L51.5 43.4 L51.7 42.9 L51.9 42.2 L52.1 41.2 L52.1 39.9 L52.1 38.5 L52.0 36.8 L51.7 35.0 L51.4 33.0 L51.1 31.0 L50.8 29.0 L50.6 26.9 L50.5 25.0 L50.7 23.2 L51.1 21.5 L51.7 20.1 L52.6 18.9 L53.8 18.0 L55.1 17.5 L56.6 17.2 L58.2 17.3 L59.8 17.7 L61.4 18.4 L62.8 19.3 L64.0 20.5 L64.9 21.8 L65.6 23.2 L66.0 24.6 L66.1 25.9 L66.1 27.2 L65.9 28.2 L65.6 29.0 L65.3 29.6 L65.0 29.9ZM65.0 60.0 L65.0 60.1 L65.3 60.4 L65.6 61.0 L65.9 61.8 L66.1 62.8 L66.1 64.1 L66.0 65.4 L65.6 66.8 L64.9 68.2 L64.0 69.5 L62.8 70.7 L61.4 71.6 L59.8 72.3 L58.2 72.7 L56.6 72.8 L55.1 72.5 L53.8 72.0 L52.6 71.1 L51.7 69.9 L51.1 68.5 L50.7 66.8 L50.5 65.0 L50.6 63.1 L50.8 61.0 L51.1 59.0 L51.4 57.0 L51.7 55.0 L52.0 53.2 L52.1 51.5 L52.1 50.1 L52.1 48.8 L51.9 47.8 L51.7 47.1 L51.5 46.6 L51.3 46.4 L51.3 46.3 L51.4 46.3 L51.6 46.5 L52.1 46.7 L52.8 46.9 L53.8 47.1 L55.1 47.1 L56.5 47.1 L58.2 47.0 L60.0 46.7 L62.0 46.4 L64.0 46.1 L66.0 45.8 L68.1 45.6 L70.0 45.5 L71.8 45.7 L73.5 46.1 L74.9 46.7 L76.1 47.6 L77.0 48.8 L77.5 50.1 L77.8 51.6 L77.7 53.2 L77.3 54.8 L76.6 56.4 L75.7 57.8 L74.5 59.0 L73.2 59.9 L71.8 60.6 L70.4 61.0 L69.1 61.1 L67.8 61.1 L66.8 60.9 L66.0 60.6 L65.4 60.3 L65.1 60.0ZM35.0 60.0 L34.9 60.0 L34.6 60.3 L34.0 60.6 L33.2 60.9 L32.2 61.1 L30.9 61.1 L29.6 61.0 L28.2 60.6 L26.8 59.9 L25.5 59.0 L24.3 57.8 L23.4 56.4 L22.7 54.8 L22.3 53.2 L22.2 51.6 L22.5 50.1 L23.0 48.8 L23.9 47.6 L25.1 46.7 L26.5 46.1 L28.2 45.7 L30.0 45.5 L31.9 45.6 L34.0 45.8 L36.0 46.1 L38.0 46.4 L40.0 46.7 L41.8 47.0 L43.5 47.1 L44.9 47.1 L46.2 47.1 L47.2 46.9 L47.9 46.7 L48.4 46.5 L48.6 46.3 L48.7 46.3 L48.7 46.4 L48.5 46.6 L48.3 47.1 L48.1 47.8 L47.9 48.8 L47.9 50.1 L47.9 51.5 L48.0 53.2 L48.3 55.0 L48.6 57.0 L48.9 59.0 L49.2 61.0 L49.4 63.1 L49.5 65.0 L49.3 66.8 L48.9 68.5 L48.3 69.9 L47.4 71.1 L46.2 72.0 L44.9 72.5 L43.4 72.8 L41.8 72.7 L40.2 72.3 L38.6 71.6 L37.2 70.7 L36.0 69.5 L35.1 68.2 L34.4 66.8 L34.0 65.4 L33.9 64.1 L33.9 62.8 L34.1 61.8 L34.4 61.0 L34.7 60.4 L35.0 60.1ZM35.0 30.0 L35.0 29.9 L34.7 29.6 L34.4 29.0 L34.1 28.2 L33.9 27.2 L33.9 25.9 L34.0 24.6 L34.4 23.2 L35.1 21.8 L36.0 20.5 L37.2 19.3 L38.6 18.4 L40.2 17.7 L41.8 17.3 L43.4 17.2 L44.9 17.5 L46.2 18.0 L47.4 18.9 L48.3 20.1 L48.9 21.5 L49.3 23.2 L49.5 25.0 L49.4 26.9 L49.2 29.0 L48.9 31.0 L48.6 33.0 L48.3 35.0 L48.0 36.8 L47.9 38.5 L47.9 39.9 L47.9 41.2 L48.1 42.2 L48.3 42.9 L48.5 43.4 L48.7 43.6 L48.7 43.7 L48.6 43.7 L48.4 43.5 L47.9 43.3 L47.2 43.1 L46.2 42.9 L44.9 42.9 L43.5 42.9 L41.8 43.0 L40.0 43.3 L38.0 43.6 L36.0 43.9 L34.0 44.2 L31.9 44.4 L30.0 44.5 L28.2 44.3 L26.5 43.9 L25.1 43.3 L23.9 42.4 L23.0 41.2 L22.5 39.9 L22.2 38.4 L22.3 36.8 L22.7 35.2 L23.4 33.6 L24.3 32.2 L25.5 31.0 L26.8 30.1 L28.2 29.4 L29.6 29.0 L30.9 28.9 L32.2 28.9 L33.2 29.1 L34.0 29.4 L34.6 29.7 L34.9 30.0Z" fill="currentColor"/></svg>';
@@ -174,7 +229,7 @@
   /* Versie: APP_VERSIE verhoog je zelf bij grote wijzigingen; het buildnummer
      verhoogt GitHub automatisch bij elke upload (zie .github/workflows/pages.yml). */
   const APP_VERSIE = '1';
-  let appBuild = null, scriptVersie = null;
+  let appBuild = null, scriptVersie = null, sub_gebeld = '';
   async function laadBuild() {
     try {
       const r = await fetch('version.json', { cache: 'no-store' });
@@ -279,10 +334,11 @@
     else { tekst = 'Nog niet opgestaan'; soort = 'neutraal'; }
     st.className = 'staat ' + soort; st.textContent = tekst;
     if (soort === 'goed') st.insertAdjacentHTML('afterbegin', KLAVER);
+    if (s.gebeld) sub_gebeld = 'Gebeld om ' + s.gebeld + (s.gebeldDoor ? ' door ' + s.gebeldDoor : '') + ': alles oké.'; else sub_gebeld = '';
     scriptVersie = s.versie || 'onbekend (ouder dan 4.2)';
     toonVersie();
     const sub = document.createElement('small');
-    sub.textContent = s.alarm >= 2 ? 'Dringende melding verstuurd.' : s.alarm === 1 ? 'Melding verstuurd.' : s.regel;
+    sub.textContent = sub_gebeld || (s.alarm >= 2 ? 'Dringende melding verstuurd.' : s.alarm === 1 ? 'Melding verstuurd.' : s.regel);
     st.appendChild(sub);
 
     $('op').textContent = s.op; $('bed').textContent = s.bed;
@@ -298,6 +354,8 @@
       const el = $(v); if (el.type === 'checkbox') el.checked = !!s.cfg[v]; else el.value = s.cfg[v] == null ? '' : s.cfg[v];
     });
     $('bijgewerkt').textContent = 'Bijgewerkt ' + s.bijgewerkt;
+    laatsteStatus = s;
+    tekenInfographic();
   }
 
   async function laad() {
@@ -313,6 +371,17 @@
     melding(doel, 'Bezig…');
     try { const r = await api(naam, extra); melding(doel, r.tekst || 'Gedaan.', 'goed'); laad(); }
     catch (e) { melding(doel, e.message, 'fout'); }
+  }
+
+  async function gebeld() {
+    if (!confirm('Vastleggen dat je hebt gebeld en dat het oké is?')) return;
+    melding('gebeldmelding', 'Bezig…');
+    try {
+      const r = await api('gebeld', { notitie: $('notitie').value });
+      melding('gebeldmelding', r.tekst, 'goed'); $('notitie').value = ''; laad();
+    } catch (e) {
+      melding('gebeldmelding', /Onbekende actie/.test(e.message) ? 'Werk eerst het script bij naar versie 4.3.' : e.message, 'fout');
+    }
   }
 
   async function bewaar() {
@@ -342,6 +411,242 @@
   // Verversen bij openen van de app en elke minuut zolang hij zichtbaar is.
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') laad(); });
   setInterval(() => { if (document.visibilityState === 'visible') laad(); }, 60000);
+
+  /* ================= INFOGRAPHIC: vandaag en ritme ================= */
+  let laatsteStatus = null, ritmeKeuze = null;
+  const RITME_OPSLAG = 'ikbenoke-ritme-weken';
+  const NS = 'http://www.w3.org/2000/svg';
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const uren = hm => { if (!hm) return null; const [u, m] = hm.split(':').map(Number); return u + m / 60; };
+  const hmTekst = h => { const t = Math.round(h * 60), u = Math.floor(t / 60) % 24, m = t % 60; return String(u).padStart(2, '0') + ':' + String(m).padStart(2, '0'); };
+  const duurTekst = min => min == null ? '–' : min < 60 ? min + ' min' : Math.floor(min / 60) + 'u ' + String(min % 60).padStart(2, '0');
+  const DAGNAMEN = ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'];
+  const MAANDEN = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
+  const datum = dag => { const [j, m, d] = dag.split('-').map(Number); return new Date(Date.UTC(j, m - 1, d)); };
+  const verschuif = (dag, n) => { const d = datum(dag); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  const dagKort = dag => { const d = datum(dag); return d.getUTCDate() + ' ' + MAANDEN[d.getUTCMonth()]; };
+  const dagLang = dag => DAGNAMEN[datum(dag).getUTCDay()] + ' ' + dagKort(dag);
+  const breedte = el => Math.max(260, Math.round(el.clientWidth || 320));
+  const mediaan = a => { const b = a.slice().sort((x, y) => x - y); return b.length ? b[Math.floor((b.length - 1) / 2)] : null; };
+  const kwantiel = (a, q) => { const b = a.slice().sort((x, y) => x - y); if (!b.length) return null; const i = (b.length - 1) * q, l = Math.floor(i); return b[l] + (b[Math.min(l + 1, b.length - 1)] - b[l]) * (i - l); };
+
+  /** Plaatst tekstlabels in volgorde van belang en laat labels weg die over een ander zouden vallen. */
+  function plaatsLabels(labels) {
+    const gezet = []; let svg = '';
+    labels.forEach(l => {
+      const b = l.tekst.length * 6.4 * (l.grootte || 11) / 11;
+      const x0 = l.anker === 'end' ? l.x - b : l.anker === 'middle' ? l.x - b / 2 : l.x;
+      if (gezet.some(g => g.y === l.y && x0 < g.x1 + 4 && x0 + b > g.x0 - 4)) return;
+      gezet.push({ x0, x1: x0 + b, y: l.y });
+      svg += `<text x="${l.x}" y="${l.y}" font-size="${l.grootte || 11}" text-anchor="${l.anker || 'middle'}" fill="${l.kleur || 'var(--stil)'}"${l.vet ? ' font-weight="600"' : ''}>${esc(l.tekst)}</text>`;
+    });
+    return svg;
+  }
+  const maan = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--bed)"/><circle cx="${x + r * .6}" cy="${y - r * .45}" r="${r * .8}" fill="var(--kaart)"/>`;
+  const driehoek = (x, y, kl) => `<path d="M${x} ${y - 6} l6 11 h-12z" fill="${kl}" stroke="var(--kaart)" stroke-width="1.5"/>`;
+  function klaverje(x, y, r) {
+    let s = ''; for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) s += `<circle cx="${x + a * r * .48}" cy="${y + b * r * .48}" r="${r * .55}" fill="var(--goed)"/>`;
+    return s + `<circle cx="${x}" cy="${y}" r="${r * .28}" fill="var(--kaart)"/>`;
+  }
+  function legenda(id, items) {
+    $(id).innerHTML = items.map(([kl, t, vorm]) => `<span><i class="${vorm || ''}" style="background:${kl}"></i>${esc(t)}</span>`).join('');
+  }
+
+  /* ---------- Vandaag: tijdlijn van 06:00 tot 01:00 ---------- */
+  function tekenVandaag(s) {
+    const v = s.vandaag, c = s.cfg, houder = $('tijdlijn');
+    const W = breedte(houder), A0 = 6, A1 = 25, L = 8, R = W - 8, y = 58;
+    const x = h => L + (Math.min(Math.max(h, A0), A1) - A0) / (A1 - A0) * (R - L);
+    let g = '';
+    const zone = (van, tot, kl) => { const a = uren(van); let b = uren(tot); if (a == null || b == null) return;
+      if (b < a) b += 24;   // venster over middernacht
+      g += `<rect x="${x(a)}" y="${y - 16}" width="${Math.max(0, x(b) - x(a))}" height="32" rx="6" fill="${kl}"/>`; };
+    zone(c.WAKKER_VAN, c.WAKKER_TOT, 'var(--zone)');
+    zone(c.AVOND_VAN, c.AVOND_TOT, 'var(--avond)');
+    const nu = uren(v.nu), nuX = x(Math.max(nu, A0));
+    g += `<line x1="${L}" x2="${R}" y1="${y}" y2="${y}" stroke="var(--lijn)" stroke-width="2"/>`;
+    if (nu >= A0) g += `<line x1="${L}" x2="${nuX}" y1="${y}" y2="${y}" stroke="${v.ok ? 'var(--goed)' : 'var(--stil)'}" stroke-width="3" stroke-linecap="round"/>`;
+    const labels = [];
+    for (const [t, kl] of [[c.CONTROLE, 'var(--melding)'], [c.ESCALATIE, 'var(--dringend)']]) {
+      const h = uren(t); if (h == null) continue;
+      g += `<line x1="${x(h)}" x2="${x(h)}" y1="${y - 20}" y2="${y + 20}" stroke="${kl}" stroke-width="2" stroke-dasharray="3 3"/>`;
+    }
+    // signalen
+    let opH = uren(v.op), gebeldH = uren(v.gebeld);
+    v.signalen.forEach(([hm, bron, soort]) => {
+      const h = uren(hm); if (h < A0) return;
+      if (bron === 'melding') g += driehoek(x(h), y, 'var(--melding)');
+      else if (bron === 'dringend') g += driehoek(x(h), y, 'var(--dringend)');
+      else if (bron === 'gebeld') g += `<circle cx="${x(h)}" cy="${y}" r="6" fill="var(--gebeld)" stroke="var(--kaart)" stroke-width="2"/>`;
+      else if (soort === 'bed') g += maan(x(h), y, 6.5);
+      else if (['weg', 'terug', 'test', 'push', 'mail'].indexOf(bron) < 0) g += `<circle cx="${x(h)}" cy="${y}" r="4.5" fill="var(--sein)" stroke="var(--kaart)" stroke-width="2"/>`;
+    });
+    if (opH != null) g += klaverje(x(opH), y, 9);
+    if (nu >= A0) g += `<line x1="${nuX}" x2="${nuX}" y1="${y - 14}" y2="${y + 14}" stroke="var(--tekst)" stroke-width="2"/>`;
+    // bovenlabel: opgestaan, of gebeld, of nog niet
+    let boven = opH != null ? ['Opgestaan ' + v.op, opH] : gebeldH != null ? ['Gebeld ' + v.gebeld, gebeldH] : null;
+    if (boven) { const bx = x(boven[1]); labels.push({ x: bx + 110 > R ? bx + 10 : bx - 10, y: y - 26, tekst: boven[0], anker: bx + 110 > R ? 'end' : 'start', grootte: 13, vet: 1, kleur: 'var(--tekst)' }); }
+    // onderlabels, belangrijkste eerst
+    if (nu >= A0) labels.push({ x: nuX + 5, y: y + 34, tekst: 'nu', anker: 'start', vet: 1, kleur: 'var(--tekst)' });
+    labels.push({ x: x(uren(c.CONTROLE)), y: y + 34, tekst: c.CONTROLE, anker: 'end' });
+    labels.push({ x: x(uren(c.ESCALATIE)), y: y + 34, tekst: c.ESCALATIE, anker: 'middle' });
+    labels.push({ x: x(6), y: y + 34, tekst: '06:00', anker: 'start' });
+    labels.push({ x: x(18), y: y + 34, tekst: '18:00' });
+    labels.push({ x: x(24), y: y + 34, tekst: '00:00' });
+    g += plaatsLabels(labels);
+    houder.innerHTML = `<svg viewBox="0 0 ${W} 100" width="${W}" height="100" role="img" aria-label="Tijdlijn van vandaag">${g}</svg>`;
+    const leg = [['var(--zone)', 'tijd voor de knop', 'vlak'], ['var(--avond)', 'naar-bed-tijd', 'vlak'], ['var(--sein)', 'ander signaal']];
+    if (v.signalen.some(r => r[1] === 'gebeld')) leg.push(['var(--gebeld)', 'gebeld']);
+    leg.push(['var(--melding)', 'melding ' + c.CONTROLE], ['var(--dringend)', 'dringend ' + c.ESCALATIE]);
+    legenda('tijdlijnleg', leg);
+  }
+
+  /* ---------- Ritme: 2, 4 of 8 weken ---------- */
+  function ritmeDagen(s, weken) {
+    const n = weken * 7, per = {};
+    (s.ritme || []).forEach(r => { per[r.dag] = r; });
+    per[s.vandaag.dag] = s.vandaag;
+    const dagen = [];
+    for (let i = n - 1; i >= 0; i--) { const d = verschuif(s.vandaag.dag, -i); dagen.push(per[d] ? Object.assign({ heeft: true }, per[d]) : { dag: d, heeft: false }); }
+    return dagen;
+  }
+
+  /** Eén puntengrafiek met dagen naar rechts en het tijdstip naar beneden (later = lager). */
+  function puntGrafiek(houder, dagen, waarde, opties) {
+    const W = breedte(houder), H = opties.hoogte, L = 40, R = W - 4, T = 8, B = H - 20, N = dagen.length;
+    const vals = dagen.map(waarde);
+    const bekend = vals.filter(v => v != null);
+    const extra = opties.extra ? dagen.map(opties.extra).filter(v => v != null) : [];
+    let lo = Math.floor(Math.min(opties.lo, ...bekend, ...extra)), hi = Math.ceil(Math.max(opties.hi, ...bekend, ...extra));
+    lo = Math.max(lo, opties.min); hi = Math.min(hi, opties.max);
+    const x = i => L + (i + .5) / N * (R - L), y = h => T + (Math.min(Math.max(h, lo), hi) - lo) / (hi - lo) * (B - T);
+    const r = N > 30 ? 3 : 4;
+    let g = '';
+    // achtergrond: afwezige dagen
+    dagen.forEach((d, i) => { if (d.afwezig) g += `<rect x="${x(i) - (R - L) / N / 2}" y="${T}" width="${(R - L) / N}" height="${B - T}" fill="var(--band)" opacity=".7"/>`; });
+    // rasterlijnen
+    const stap = hi - lo > 5 ? 2 : 1;
+    for (let t = Math.ceil(lo); t <= hi; t += stap) g += `<line x1="${L}" x2="${R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--lijn)"/><text x="${L - 6}" y="${y(t) + 4}" font-size="11" text-anchor="end" fill="var(--stil)">${hmTekst(t)}</text>`;
+    // gebruikelijke band: middelste helft van de dagen vóór de laatste week (of alle, als dat te weinig is)
+    const ouder = vals.slice(0, Math.max(0, N - 7)).filter(v => v != null);
+    const basis = ouder.length >= 5 ? ouder : bekend.length >= 5 ? bekend : null;
+    if (basis) { const a = kwantiel(basis, .25), b = kwantiel(basis, .75);
+      g += `<rect x="${L}" y="${y(a) - 2}" width="${R - L}" height="${Math.max(4, y(b) - y(a) + 4)}" fill="var(--band)"/>`; }
+    // weekscheidingen
+    for (let w = 7; w < N; w += 7) { const sx = (x(N - w) + x(N - w - 1)) / 2; g += `<line x1="${sx}" x2="${sx}" y1="${T}" y2="${B}" stroke="var(--lijn)" stroke-dasharray="2 3"/>`; }
+    // gekozen dag
+    if (ritmeKeuze != null && ritmeKeuze < N) g += `<line x1="${x(ritmeKeuze)}" x2="${x(ritmeKeuze)}" y1="${T}" y2="${B}" stroke="var(--stil)" stroke-width="1.5"/>`;
+    // weekgemiddelde (mediaan van 7 dagen, minstens 3 bekend)
+    const lijn = [];
+    vals.forEach((v, i) => { if (i < 6) return; const w = vals.slice(i - 6, i + 1).filter(z => z != null); if (w.length >= 3) lijn.push(`${x(i)},${y(mediaan(w))}`); });
+    if (lijn.length > 1) g += `<polyline points="${lijn.join(' ')}" fill="none" stroke="var(--tekst)" stroke-width="2" stroke-linejoin="round" opacity=".5"/>`;
+    // punten
+    dagen.forEach((d, i) => {
+      if (!d.heeft) return;
+      if (opties.teken) { g += opties.teken(d, i, x(i), y, r, T, B); return; }
+    });
+    // datumlabels
+    const labels = [{ x: x(N - 1), y: H - 4, tekst: 'vandaag', anker: 'end' }];
+    for (let w = N - 7; w >= 0; w -= 7) labels.push({ x: x(w), y: H - 4, tekst: dagKort(dagen[w].dag), anker: 'middle' });
+    g += plaatsLabels(labels);
+    houder.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}</svg>`;
+    const svg = houder.firstChild;
+    svg.onclick = e => { const b = svg.getBoundingClientRect(); const px = (e.clientX - b.left) * W / b.width;
+      const i = Math.round((px - L) / (R - L) * N - .5); ritmeKeuze = i >= 0 && i < N && ritmeKeuze !== i ? i : null; tekenRitme(laatsteStatus); };
+    return { basis };
+  }
+
+  function zin(naam, vals, eenheid) {
+    const ouder = vals.slice(0, Math.max(0, vals.length - 7)).filter(v => v != null);
+    const recent = vals.slice(-7).filter(v => v != null);
+    if (ouder.length < 5 || recent.length < 3) return null;
+    const mo = mediaan(ouder), mr = mediaan(recent);
+    const verschil = Math.round((mr - mo) * 60);
+    const spreidO = kwantiel(ouder, .75) - kwantiel(ouder, .25), spreidR = kwantiel(recent, .75) - kwantiel(recent, .25);
+    const onregelmatig = spreidR > Math.max(spreidO * 1.8, .67);
+    let t = `<b>${naam}:</b> meestal rond ${hmTekst(mo)}. `;
+    if (Math.abs(verschil) < 20) t += onregelmatig ? 'De laatste week rond dezelfde tijd, maar onregelmatiger.' : 'De laatste week net zo.';
+    else t += `De laatste week ${verschil > 0 ? 'later' : 'vroeger'}${onregelmatig ? ' en onregelmatiger' : ''} (meestal ${hmTekst(mr)}).`;
+    return t;
+  }
+
+  function tekenRitme(s) {
+    const weken = Number(localStorage.getItem(RITME_OPSLAG)) || 4;
+    document.querySelectorAll('#ritmekeuze button').forEach(b => b.classList.toggle('aan', Number(b.dataset.weken) === weken));
+    const dagen = ritmeDagen(s, weken), N = dagen.length;
+    if (ritmeKeuze != null && ritmeKeuze >= N) ritmeKeuze = null;
+    const opVal = d => d.heeft ? uren(d.op) : null;
+    const bedVal = d => { const h = d.heeft ? uren(d.bed) : null; return h == null ? null : h < 12 ? h + 24 : h; };
+    const isVandaag = i => i === N - 1;
+
+    puntGrafiek($('grafiekop'), dagen, opVal, {
+      hoogte: 150, lo: 7, hi: 11, min: 4, max: 18, extra: d => d.heeft && !d.op ? uren(d.gebeld) : null,
+      teken: (d, i, x, y, r, T, B) => {
+        let g = '';
+        if (d.melding) g += driehoek(x, T + 4, d.melding >= 2 ? 'var(--dringend)' : 'var(--melding)');
+        if (d.op) g += `<circle cx="${x}" cy="${y(uren(d.op))}" r="${r}" fill="var(--goed)" stroke="var(--kaart)" stroke-width="1.5"/>`;
+        else if (d.gebeld) g += `<circle cx="${x}" cy="${y(uren(d.gebeld))}" r="${r + 1}" fill="var(--gebeld)" stroke="var(--kaart)" stroke-width="1.5"/>`;
+        else if (!d.afwezig && !isVandaag(i)) g += `<line x1="${x - 3}" x2="${x + 3}" y1="${B - 3}" y2="${B - 3}" stroke="var(--sein)" stroke-width="2"/>`;
+        return g;
+      },
+    });
+    puntGrafiek($('grafiekbed'), dagen, bedVal, {
+      hoogte: 130, lo: 21, hi: 25, min: 18, max: 30,
+      teken: (d, i, x, y, r, T, B) => {
+        if (d.bed) { const h = uren(d.bed); return `<circle cx="${x}" cy="${y(h < 12 ? h + 24 : h)}" r="${r}" fill="var(--bed)" stroke="var(--kaart)" stroke-width="1.5"/>`; }
+        if (!d.afwezig && !isVandaag(i)) return `<line x1="${x - 3}" x2="${x + 3}" y1="${B - 3}" y2="${B - 3}" stroke="var(--sein)" stroke-width="2"/>`;
+        return '';
+      },
+    });
+
+    // Avonden: vandaag telt niet mee (die avond is nog niet voorbij).
+    const avonden = dagen.slice(0, -1).filter(d => d.heeft && !d.afwezig);
+    $('bedkop').innerHTML = `Naar bed <span>· ${avonden.filter(d => d.bed).length} van ${avonden.length} avonden bekend</span>`;
+
+    // Samenvatting in gewone taal
+    const metData = dagen.filter(d => d.heeft).length;
+    const zinnen = [zin('Opstaan', dagen.map(opVal)), zin('Naar bed', dagen.map(bedVal))].filter(Boolean);
+    if (!zinnen.length) zinnen.push(`Nog te weinig gegevens voor een trend (${metData} ${metData === 1 ? 'dag' : 'dagen'}). Elke dag komt er één bij; na twee weken zie je de eerste trend.`);
+    $('ritmesamen').innerHTML = zinnen.map(z => `<p>${z}</p>`).join('');
+
+    // Gekozen dag
+    const k = ritmeKeuze != null ? dagen[ritmeKeuze] : null;
+    $('dagdetail').textContent = !k ? '' : !k.heeft ? dagLang(k.dag) + ': geen gegevens' :
+      [dagLang(k.dag), k.afwezig ? 'afwezig' : null, k.op ? `op ${k.op}${k.opVia ? ' (' + k.opVia.replace(/ \(knop\)$/, '') + ')' : ''}` : 'opstaan onbekend',
+        k.bed ? 'naar bed ' + k.bed : null, k.melding ? (k.melding >= 2 ? 'dringende melding' : 'melding') : null,
+        k.gebeld ? 'gebeld ' + k.gebeld : null, k.stilte != null ? 'langste stilte ' + duurTekst(k.stilte) : null].filter(Boolean).join(' · ');
+
+    const leg = [['var(--goed)', 'opgestaan'], ['var(--bed)', 'naar bed'], ['var(--band)', 'gebruikelijke tijd', 'vlak'], ['var(--sein)', 'onbekend', 'streep']];
+    if (dagen.some(d => d.gebeld)) leg.push(['var(--gebeld)', 'gebeld']);
+    if (dagen.some(d => d.melding === 1)) leg.push(['var(--melding)', 'melding']);
+    if (dagen.some(d => d.melding >= 2)) leg.push(['var(--dringend)', 'dringende melding']);
+    legenda('ritmeleg', leg);
+
+    // Kerncijfers
+    const geteld = dagen.filter(d => d.heeft && !d.afwezig && (d.ok || !isVandaag(dagen.indexOf(d))));
+    const ok = geteld.filter(d => d.ok).length;
+    const stiltes = dagen.slice(0, -1).filter(d => d.heeft && d.stilte != null && !d.afwezig).map(d => d.stilte);
+    const meld = dagen.filter(d => d.melding).length, geb = dagen.filter(d => d.gebeld).length;
+    $('ritmekpi').innerHTML =
+      `<div><b>${ok}/${geteld.length}</b><span>dagen oké</span></div>` +
+      `<div><b>${esc(duurTekst(mediaan(stiltes)))}</b><span>stilte overdag (meestal)</span></div>` +
+      `<div><b>${meld}×</b><span>melding · ${geb}× gebeld</span></div>`;
+  }
+
+  function tekenInfographic() {
+    const s = laatsteStatus;
+    const heeft = s && s.vandaag;
+    $('ritmekaart').classList.toggle('verborgen', !heeft);
+    $('tijdlijn').parentNode.classList.toggle('verborgen', !heeft);
+    if (!heeft) return;
+    try { tekenVandaag(s); tekenRitme(s); } catch (e) { console.error(e); }
+  }
+  document.querySelectorAll('#ritmekeuze button').forEach(b => b.onclick = () => {
+    try { localStorage.setItem(RITME_OPSLAG, b.dataset.weken); } catch (e) { /* privémodus */ }
+    ritmeKeuze = null; tekenRitme(laatsteStatus);
+  });
+  let wachtResize = null;
+  window.addEventListener('resize', () => { clearTimeout(wachtResize); wachtResize = setTimeout(tekenInfographic, 150); });
 
   laadBuild();
   koppeling = leesKoppeling();
